@@ -1,4 +1,58 @@
-<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Federal Cloud and IT Contract Search · CoolCode</title><meta name="description" content="{{DESCRIPTION}}"><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
-<link rel="canonical" href="https://coolcode.ca/cloud-ledger/">
-</head><body data-tool="{{TOOL_ID}}"><a class="skip" href="#main">Skip to records</a><header><nav><a href="https://coolcode.ca/">← CoolCode</a><a href="{{SOURCE_URL}}">Project guide ↗</a></nav><div class="hero"><h1>{{TITLE}}</h1><p>{{DESCRIPTION}}</p><div id="edition" role="status">Opening records…</div></div></header><main id="main"><section aria-label="Disclosure filters" class="filters"><label>Supplier<select id="vendor"></select></label><label>Reporting year<select id="period"></select></label><label>Department<select id="dept"></select></label><label>Instrument<select id="instrument"></select></label><label class="wide">Search descriptions, vendor names or reference numbers<input id="query" type="search" placeholder="Try software, Amazon or a reference number"></label></section><section class="paper"><h2>Disclosed amounts</h2><div id="metrics" class="metrics"></div><p>Amounts are Canadian dollars. New-contract totals use original values. Amendment totals use signed changes reported in the selected quarters. Each record also shows its contract value at disclosure.</p><div id="bars"></div></section><section class="paper"><div class="head"><h2>Matching records</h2><button id="export">Export filtered CSV</button></div><p id="count"></p><div id="rows"></div><button id="more" hidden>Show more</button></section><section class="method"><h2>Sources and coverage</h2><p>Search matches explicitly listed supplier aliases in quarterly disclosures beginning in 2021–22. Vendor families combine spelling variants. Resellers are credited as filed. Some software, hardware and support purchases occur under the same vendors. These disclosures show agreements and amendments. They supply no invoices, cash paid, server locations or ownership percentages.</p><p><a href="https://open.canada.ca/data/en/dataset/d8f85d91-7dec-4fd1-8055-483b77225d8b">Treasury Board of Canada Secretariat ↗</a></p></section></main><footer><p><a href="https://coolcode.ca/report/?tool=cloud-ledger" referrerpolicy="no-referrer">Report an issue</a></p></footer>
-</body></html>
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cloud Ledger · Canadian federal cloud and IT contracts</title><meta name="description" content="{{DESCRIPTION}}">
+<link rel="stylesheet" href="./style.css?v=4"><script type="module" src="./app.mjs?v=4"></script>
+<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script><link rel="canonical" href="https://coolcode.ca/cloud-ledger/">
+</head><body data-tool="{{TOOL_ID}}">
+<a class="skip" href="#main">Skip to records</a>
+<header><nav><a href="https://coolcode.ca/">← CoolCode</a><a href="#method">How we count</a></nav>
+<div class="hero"><h1>{{TITLE}}</h1>
+<p>Which technology companies appear in federal contracts? Find the supplier, read what the department said it needed and follow changes to the contract value.</p>
+<small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small>
+<div id="edition" role="status">{{EDITION}}</div></div></header>
+<main id="main">
+<h2>Follow one contract</h2>
+<div class="stories">{{STORIES}}</div>
+<noscript>Open any of the four examples above to read the filings. Turn on JavaScript for the full search.</noscript>
+<section id="search" class="paper"><div class="head"><h2>Search the filings</h2><a href="./">Clear all filters</a></div>
+<p>Try a product mentioned in the paperwork or a company listed as the supplier. A department can buy one company’s product through another supplier.</p>
+<div id="examples" class="examples"><a href="?tag=Copilot#compare">Copilot</a><a href="?tag=Azure#compare">Azure</a><a href="?tag=Amazon+Web+Services#compare">AWS</a><a href="?tag=Google+Cloud#compare">Google Cloud</a><a href="?vendor=ThinkOn#compare">ThinkOn</a><a href="?vendor=Microsoft#compare">Microsoft</a><a href="?instrument=A&amp;order=low#records">Largest reductions</a></div>
+<fieldset id="controls" disabled><legend>Choose the records to include</legend>
+<div class="filters">
+<label class="wide">Search names, comments or IDs<input id="query" type="search" placeholder="Try census, cloud services or a reference"></label>
+<label>Where to look<select id="scope"><option value="">All included filings</option><option value="text">Cloud or product wording</option><option value="named">Selected supplier names</option></select></label>
+<label>Words in the filing<select id="tag"></select></label>
+<label>Filed supplier or family<select id="vendor"></select></label>
+<label>Department<select id="dept"></select></label>
+<label>Reporting year<select id="period"></select></label>
+<label>Quarter<select id="quarter"><option value="">All quarters</option><option>Q1</option><option>Q2</option><option>Q3</option><option>Q4</option></select></label>
+<label>Record type<select id="instrument"></select></label>
+<label>How bids were sought<select id="procedure"></select></label>
+</div></fieldset>
+<div id="pin"></div>
+<p class="small">The suggestions above start a new search. Filters below them work together. Typing stays in this tab. Comparison links, including the chart bars, carry the words you enter.</p>
+<div class="head"><a id="share" href="#compare">Link to this comparison</a><a href="#records" id="jump">See matching records ↓</a></div>
+</section>
+<section id="compare" class="paper">
+<div class="head"><h2 id="heading">Federal disclosures</h2><a href="#search">Change filters ↑</a></div>
+<p id="selection"></p><div id="metrics" class="metrics" role="status"></div>
+<p class="small">Canadian dollars. Original values count contract rows once each. Signed changes add increases and subtract reductions on amendment rows. These figures describe filings, including possible restatements. Payments and invoices are outside this dataset.</p>
+<div class="chart-controls"><label>Compare by<select id="by"><option value="vendor">Supplier</option><option value="dept">Department</option><option value="year">Fiscal year</option><option value="quarter">Reporting quarter</option></select></label>
+<label>Measure<select id="metric"><option value="rows">Number of filings</option><option value="original">Original contract values</option><option value="change">Signed amendment changes</option></select></label></div>
+<p id="legend"></p><div id="bars"></div><button id="longer" hidden>Show all</button>
+<p id="coverage" class="small"></p>
+</section>
+<section id="records" class="paper"><div class="head"><h2>Matching records</h2><a href="#search">Change filters ↑</a></div>
+<div class="head"><label>Order<select id="order"><option value="new">Newest quarter first</option><option value="old">Oldest quarter first</option><option value="high">Largest original or increase</option><option value="low">Lowest amount or largest cut</option></select></label><button id="export" disabled>Export matching CSV</button></div>
+<p id="count"></p><div id="rows"></div><button id="more" hidden>Show more</button></section>
+<section class="method" id="method"><h2>What does a filing tell me?</h2>
+<p>The federal file covers published contracts over $10,000. We use valid reporting quarters from 2017–18 onward. A fiscal year runs from April through March. The quarter tells you when an institution reported the record. The contract date can be much earlier.</p>
+<p id="basis">{{BASIS}}</p>
+<p><strong>Supplier names.</strong> We group selected spellings after ignoring case, accents and punctuation. Other names stay as filed. A technology supplier may also sell phones, hardware or consulting. A reseller can represent several brands.</p>
+<p><strong>Words in the filing.</strong> We search English and French descriptions and both sets of comments, including suppliers outside our list. A highlighted phrase is a clue. It can refer to consulting, a different product or an unrelated use of a word. A generic description can miss a real cloud purchase. You cannot infer total cloud spending, ownership or where data was hosted.</p>
+<details><summary>See the exact words and supplier aliases</summary><div id="rules"></div></details>
+<p><strong>Changes over time.</strong> We link the same department and procurement ID within this selection of the federal file, even if a related row falls outside your filters. Departments can reuse IDs. Check names, dates and references. A matching history can miss earlier records, corrections, differently spelled IDs or changes outside our selection.</p>
+<p>Standing offers, supply arrangements and rows with no type count as filings but contribute to neither money total. Missing amounts are excluded. CSV amounts are integer Canadian cents. Text that could run as a spreadsheet formula starts with an added apostrophe.</p>
+<p><a href="https://open.canada.ca/data/en/dataset/d8f85d91-7dec-4fd1-8055-483b77225d8b">Federal contracts and original CSV</a> · <a href="https://open.canada.ca/data/recombinant-published-dictionary/contracts">Data dictionary</a> · <a href="./data/status.json">Edition and checksum</a> · <a href="{{SOURCE_URL}}">Project guide</a></p>
+<p>Contains Treasury Board of Canada Secretariat information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>.</p></section>
+</main><footer><a href="https://coolcode.ca/report/?tool=cloud-ledger" referrerpolicy="no-referrer">Report an issue</a></footer></body></html>

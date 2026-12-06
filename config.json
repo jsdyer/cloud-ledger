@@ -1,0 +1,345 @@
+{
+  "start": "2017-2018-Q1",
+  "suppliers": {
+    "Microsoft": [
+      "Microsoft",
+      "Microsoft Corporation",
+      "Microsoft Canada",
+      "Microsoft Canada Inc",
+      "Microsoft Canada Co",
+      "Microsoft Canada Company",
+      "Microsoft Licensing GP",
+      "Microsoft Licensing",
+      "Microsoft Canada Ltd",
+      "Microsoft Services",
+      "MSLI Microsoft Licensing GP",
+      "Microsoft Consulting Services",
+      "Microsoft Licensing GIP",
+      "Microsoft Licencing GP"
+    ],
+    "Oracle": [
+      "Oracle Canada ULC",
+      "Oracle Canada",
+      "Oracle Canada Inc",
+      "Oracle Canada LLC",
+      "Oracle",
+      "Oracle Corporation Canada Inc",
+      "Oracle Corp Canada Inc",
+      "Oracle Canada Corporation",
+      "Oracle ULC"
+    ],
+    "Amazon Web Services": [
+      "Amazon Web Services",
+      "Amazon Web Services Inc",
+      "Amazon Web Services Canada",
+      "Amazon Web Services Canada Inc",
+      "Amazon Web Services AWS",
+      "Amazon Web Services Inc Canada"
+    ],
+    "Google": [
+      "Google Cloud Canada Corporation",
+      "Google Cloud Canada Corp",
+      "Google Canada Corporation",
+      "Google Canada Corp",
+      "Google Canada Ltd",
+      "Google Canada Inc",
+      "Google Cloud Canada"
+    ],
+    "ThinkOn": [
+      "ThinkOn",
+      "ThinkOn Inc",
+      "Think On Inc",
+      "Think On"
+    ],
+    "Compugen": [
+      "Compugen",
+      "Compugen Inc",
+      "Compugen Incorporated"
+    ],
+    "Softchoice": [
+      "Softchoice",
+      "Softchoice Corporation",
+      "Softchoice Canada Inc",
+      "Softchoice Canada Corporation",
+      "Softchoice LP",
+      "Softchoice Corp",
+      "Softchoice Inc",
+      "Softchoice Corporation CAD",
+      "SoftchoiceCorporation"
+    ],
+    "Sherweb": [
+      "Sherweb",
+      "Sherweb Inc"
+    ],
+    "OVHcloud": [
+      "OVHcloud",
+      "OVH Hosting Inc",
+      "OVH Canada Inc",
+      "OVHcloud Canada",
+      "OVHcloud Canada Inc"
+    ],
+    "IBM": [
+      "IBM",
+      "IBM Canada Ltd",
+      "IBM Canada Limited",
+      "IBM Canada",
+      "IBM Canada Inc",
+      "IBM Canada Limited IBM Canada Limitee",
+      "IBM Canada Ltee",
+      "IBM Global Business Services",
+      "IBM Business Consulting Services"
+    ],
+    "OpenText": [
+      "OpenText",
+      "Open Text Corporation",
+      "Open Text",
+      "Open Text Inc",
+      "Open Text Canada Corporation",
+      "OpenText Corporation",
+      "OpenText Corp",
+      "Open Text Corp"
+    ],
+    "SAP": [
+      "SAP",
+      "SAP Canada Inc",
+      "SAP Canada",
+      "SAP CA Inc"
+    ],
+    "Salesforce": [
+      "Salesforce",
+      "Salesforce com Canada Corporation",
+      "Salesforce Canada Corporation",
+      "Salesforce com Inc",
+      "Salesforce Canada"
+    ],
+    "VMware": [
+      "VMware",
+      "VMware Inc",
+      "VMware International Unlimited Comp",
+      "VMware International Ltd",
+      "VMware International Limited"
+    ],
+    "CDW": [
+      "CDW",
+      "CDW Canada Inc",
+      "CDW Canada Corp",
+      "CDW Canada",
+      "CDW Canada Corporation",
+      "CDW Canada LLC",
+      "CDW CDA Inc"
+    ],
+    "SHI": [
+      "SHI Canada ULC",
+      "SHI Canada",
+      "SHI Canada LLC"
+    ],
+    "Dell": [
+      "Dell",
+      "Dell Canada Inc",
+      "Dell Canada",
+      "Dell Canada Ltd",
+      "Dell Computer Corporation",
+      "Dell Computer Corp Canada",
+      "Dell Computer Corp",
+      "Dell Technologies",
+      "Dell Technologies Inc",
+      "Dell Technologies Canada Inc",
+      "Dell EMC"
+    ],
+    "Hewlett Packard Enterprise": [
+      "Hewlett Packard Enterprise",
+      "Hewlett Packard Enterprise Canada C",
+      "Hewlett Packard Enterprise Canada",
+      "Hewlett Packard Enterprise Canada Co"
+    ],
+    "Adobe": [
+      "Adobe",
+      "Adobe Systems Federal LLC",
+      "Adobe Systems Canada Incorporated",
+      "Adobe Systems Incorporated",
+      "Adobe Systems Inc",
+      "Adobe Inc"
+    ],
+    "TELUS": [
+      "TELUS",
+      "TELUS Communications Company",
+      "TELUS Communications Inc",
+      "TELUS Communications Co",
+      "TELUS Communications",
+      "TELUS Services Inc",
+      "TELUS Communication Inc",
+      "TELUS Corporation"
+    ],
+    "Bell Canada": [
+      "Bell Canada",
+      "Bell Canada Bell Nexxia",
+      "Bell Canada Telephone",
+      "Bell Canada Inc"
+    ],
+    "Rogers Communications": [
+      "Rogers Communications Canada Inc",
+      "Rogers Communications Partnership",
+      "Rogers Cable Communications Inc",
+      "Rogers Communications Inc",
+      "Rogers Business Solutions",
+      "Rogers Wireless Inc",
+      "Rogers Wireless",
+      "Rogers Data Centres",
+      "Rogers Data Centres Inc",
+      "Rogers Communications"
+    ],
+    "Accenture": [
+      "Accenture",
+      "Accenture Inc"
+    ],
+    "CGI": [
+      "CGI",
+      "CGI Information Systems and Management Consultants Inc",
+      "CGI Information Systems and Management Consultants",
+      "CGI Information Systems Management Consultants Inc",
+      "CGI Information Systems",
+      "CGI Information System and Management Consultants Inc"
+    ],
+    "BlackBerry": [
+      "BlackBerry",
+      "BlackBerry Limited",
+      "BlackBerry Ltd",
+      "BlackBerryLimited"
+    ],
+    "Zoom": [
+      "Zoom Video Communications Inc",
+      "Zoom Video Communications"
+    ],
+    "Carahsoft": [
+      "Carahsoft",
+      "Carahsoft Technology Corp",
+      "Carahsoft Technology Corporation",
+      "Carahsoft Canada Inc",
+      "Carahsoft Canada"
+    ],
+    "Esri": [
+      "Esri",
+      "Esri Canada Limited",
+      "Esri Canada Ltd",
+      "Esri Canada",
+      "Esri Canada Inc"
+    ],
+    "Data Centre Intelligence": [
+      "Data Centre Intelligence",
+      "Data Centre Intelligence Inc",
+      "Data Centre Intelligence Inc DCI"
+    ],
+    "Cohere": [
+      "Cohere",
+      "Cohere Inc"
+    ],
+    "SUSE": [
+      "SUSE",
+      "SUSE Software Solutions Canada ULC",
+      "SUSE Software Solutions Canada Ltd"
+    ],
+    "Cisco": [
+      "Cisco",
+      "Cisco Systems Canada Co",
+      "Cisco Systems Canada Inc",
+      "Cisco Systems Inc"
+    ],
+    "ServiceNow": [
+      "ServiceNow",
+      "ServiceNow Inc",
+      "ServiceNow Canada Inc"
+    ],
+    "Red Hat": [
+      "Red Hat",
+      "Red Hat Inc",
+      "Red Hat Canada Ltd"
+    ],
+    "Cloudflare": [
+      "Cloudflare",
+      "Cloudflare Inc"
+    ],
+    "OpenAI": [
+      "OpenAI",
+      "OpenAI LLC",
+      "OpenAI Inc"
+    ],
+    "Shopify": [
+      "Shopify",
+      "Shopify Inc"
+    ]
+  },
+  "terms": {
+    "Cloud wording": [
+      "cloud",
+      "clouds",
+      "infonuagique",
+      "infonuagiques",
+      "cloud computing",
+      "informatique en nuage",
+      "services en nuage",
+      "hébergement en nuage"
+    ],
+    "Azure": [
+      "Azure"
+    ],
+    "Amazon Web Services": [
+      "Amazon Web Services",
+      "AWS"
+    ],
+    "Google Cloud": [
+      "Google Cloud",
+      "Google Cloud Platform"
+    ],
+    "Microsoft 365": [
+      "Microsoft 365",
+      "Office 365",
+      "M365",
+      "O365"
+    ],
+    "Salesforce": [
+      "Salesforce"
+    ],
+    "ServiceNow": [
+      "ServiceNow"
+    ],
+    "Software as a service": [
+      "software as a service",
+      "SaaS",
+      "logiciel en tant que service",
+      "logiciel-service"
+    ],
+    "Infrastructure as a service": [
+      "infrastructure as a service",
+      "IaaS",
+      "infrastructure en tant que service"
+    ],
+    "Platform as a service": [
+      "platform as a service",
+      "PaaS",
+      "plateforme en tant que service"
+    ],
+    "Zoom": [
+      "Zoom Video",
+      "Zoom Meetings",
+      "Zoom licences",
+      "Zoom licenses"
+    ],
+    "Google Workspace": [
+      "Google Workspace",
+      "G Suite"
+    ],
+    "OpenAI": [
+      "OpenAI",
+      "ChatGPT"
+    ],
+    "Copilot": [
+      "Copilot"
+    ],
+    "Adobe Creative Cloud": [
+      "Creative Cloud"
+    ],
+    "Oracle Cloud": [
+      "Oracle Cloud"
+    ]
+  }
+}

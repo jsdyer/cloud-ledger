@@ -1,14 +1,23 @@
 {
   "id": "cloud-ledger",
   "title": "Cloud Ledger",
-  "description": "Compare federal contract disclosures for selected cloud and IT suppliers by department, reporting quarter and instrument.",
+  "description": "Follow Canadian federal technology contracts from their original value through amendments. Search cloud products in English and French comments, compare suppliers and inspect individual filings.",
   "category": "disclosures",
   "tags": [
     "cloud",
     "contracts",
     "amendments",
     "procurement",
-    "IT"
+    "IT",
+    "Azure",
+    "AWS",
+    "OpenAI",
+    "Microsoft",
+    "Copilot",
+    "ThinkOn",
+    "IBM",
+    "Salesforce",
+    "cloud services"
   ],
   "icon": "database",
   "url": "/cloud-ledger/",
@@ -17,7 +26,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Treasury Board contract disclosures preserve filed vendor names and distinguish original awards from amendments.",
+    "detail": "Treasury Board disclosures match selected IT supplier names or cloud and product wording in either language. Values describe filings and amendments. Payments are unknown.",
     "cadence": "Weekly",
     "probes": [
       {
@@ -44,5 +53,24 @@
         ]
       }
     ]
-  }
+  },
+  "project_sitemap": true,
+  "use_cases": [
+    {
+      "path": "stories/statcan-azure/",
+      "title": "How did a $41.6 million Azure contract reach $114.8 million?"
+    },
+    {
+      "path": "stories/copilot-music/",
+      "title": "Why does a music delegation turn up in a Copilot search?"
+    },
+    {
+      "path": "stories/crtc-openai/",
+      "title": "Who supplied the CRTC’s OpenAI service?"
+    },
+    {
+      "path": "stories/library-aws/",
+      "title": "Why does the same AWS purchase appear five times?"
+    }
+  ]
 }

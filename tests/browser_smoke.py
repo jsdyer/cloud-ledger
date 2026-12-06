@@ -1,4 +1,4 @@
-"""Exercise the built starter at a project subpath in Chromium."""
+"""Exercise the built ledger at a project subpath in Chromium."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -33,15 +33,49 @@ def main():
                 page.select_option("#vendor","ThinkOn")
                 page.fill("#query","C-2026-2027-Q2-00919")
                 page.wait_for_function("document.querySelectorAll('#rows article').length === 1")
-                page.locator("summary").click()
+                page.locator("#rows summary").click()
                 assert "$192,894.74" in page.locator("#rows").inner_text()
                 page.fill("#query","")
                 page.select_option("#instrument","A")
                 assert "ThinkOn" in page.locator("#vendor").input_value()
-                page.screenshot(path=str(screenshots / "desktop.png"), full_page=True)
+                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/?tag=Copilot#compare")
+                page.wait_for_selector(".bar")
+                assert "music delegation" in page.inner_text("#selection")
+                page.locator("#selection a").click()
+                assert "Copilot said" in page.inner_text("main")
+                page.locator(".action").click()
+                page.wait_for_selector("#rows mark")
+                assert page.inner_text("#rows mark").lower()=="copilot"
+                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/?tag=Azure&dept=statcan#compare")
+                page.wait_for_selector("#rows article")
+                page.select_option("#by","year")
+                assert "2023" in page.inner_text("#bars")
+                page.locator('#rows a[href*="id=000013769"]').first.click()
+                page.wait_for_selector("#rows article")
+                assert "$41,634,882.77" in page.inner_text("#rows")
+                assert "$41,079,398.50" in page.inner_text("#rows")
+                page.select_option("#metric","change")
+                assert "$73,200,701.66" in page.inner_text("#bars")
+                page.locator("#bars a").first.click()
+                page.wait_for_selector("#rows article")
+                assert page.input_value("#instrument")=="A"
+                page.screenshot(path=str(screenshots / "desktop.png"))
                 page.set_viewport_size({"width": 390, "height": 844})
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
-                page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
+                page.route("**/edition.gz",lambda r:r.fulfill(status=404))
+                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/?tag=Copilot#compare")
+                page.wait_for_selector("#bars a")
+                page.set_viewport_size({"width":320,"height":850})
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                with page.expect_download() as info:
+                    page.locator("#export").click()
+                assert "Queensland Music Network" in info.value.path().read_text()
+                page.screenshot(path=str(screenshots / "mobile.png"))
+                plain=browser.new_page(java_script_enabled=False,viewport={"width":320,"height":780})
+                plain.goto(f"http://127.0.0.1:{server.server_port}/example-tool/stories/statcan-azure/")
+                assert "$114,835,584.43" in plain.inner_text("main")
+                assert plain.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                plain.close()
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: published records, interactive filters and mobile layout")

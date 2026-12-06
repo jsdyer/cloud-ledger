@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build a browser tool using Python's standard library; no network required."""
 from html import escape
+import stories
 import json
 from pathlib import Path
 import re
@@ -15,7 +16,7 @@ SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 def metadata(root=ROOT):
     tool = json.loads((root / "tool.json").read_text(encoding="utf-8"))
     required = {"id", "title", "description", "category", "tags", "icon", "url", "source", "hosting", "access", "data_info"}
-    if not isinstance(tool, dict) or set(tool) != required:
+    if not isinstance(tool, dict) or set(tool) - {"project_sitemap","use_cases"} != required:
         raise ValueError("tool.json has missing or unknown fields")
     for key in required - {"tags", "data_info"}:
         if not isinstance(tool[key], str) or not tool[key].strip():
@@ -51,12 +52,12 @@ def build(root=ROOT):
     with tempfile.TemporaryDirectory(prefix="coolcode-tool-") as temporary:
         stage = Path(temporary) / "site"
         shutil.copytree(web, stage)
-        import gzip
-        archive = stage / "data/contracts.json.gz"
-        archive.with_suffix("").write_bytes(gzip.decompress(archive.read_bytes()))
-        archive.unlink()
+        meta,rows=stories.load(stage)
+        copy=stories.write(stage,meta,rows)
         index = stage / "index.html"
         page = index.read_text(encoding="utf-8")
+        for name,value in copy.items():
+            page=page.replace("{{"+name+"}}",value)
         for token, key in {"TITLE": "title", "DESCRIPTION": "description", "TOOL_ID": "id", "SOURCE_URL": "source"}.items():
             placeholder = "{{" + token + "}}"
             if placeholder not in page:
