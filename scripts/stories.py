@@ -56,6 +56,25 @@ def filing(r,largest):
     <details{opened}><summary>Read both languages</summary><strong>English</strong>{comments}<strong>Français</strong>{fr}</details>
     <a href="{url}">Federal filing {h(r[7])} ↗</a> · <a href="{french}" hreflang="fr">French filing ↗</a></article>"""
 
+# SSC evaluation, Table 3. Keep exact published dollars and round only chart labels.
+SSC = [('2019–20',1396000,140000), ('2020–21',47721000,2176000),
+       ('2021–22',104367000,9727000), ('2022–23',156942000,14656000)]
+SSC_REPORT='https://www.canada.ca/en/shared-services/corporate/about-us/transparency/audits-evaluations/2024-25/evaluation-ssc-cloud-services.html#toc2'
+
+def consumption():
+    peak=max(value for _,value,_ in SSC)
+    bars=''.join(f'<div class="fiscal"><span>{year}</span><span class="track" aria-hidden="true"><i style="width:{100*value/peak:.5f}%"></i></span><strong>${value/1e6:.1f}M</strong></div>' for year,value,_ in SSC)
+    rows=''.join(f'<tr><th scope="row">{year}</th><td>${value:,}</td><td>${fee:,}</td></tr>' for year,value,fee in SSC)
+    return f"""<aside id="consumption" class="paper consumption">
+    <h2>Consumption through SSC’s cloud service</h2>
+    <p>Across all customers of Shared Services Canada (SSC), recorded consumption rose from $1.4 million to $156.9 million over four fiscal years. Figures are in Canadian dollars.</p>
+    <figure><figcaption>Annual consumption · millions of CAD · scale starts at zero</figcaption>{bars}</figure>
+    <p>Statistics Canada ranked second by consumption, behind the Communications Security Establishment. SSC gives these totals for the service as a whole. They cannot tell us how much of the Statistics Canada Azure contract was used. Federal purchases outside this service fall beyond the chart.</p>
+    <details><summary>Exact amounts and separate brokering fees</summary>
+    <table><caption>Published amounts in CAD</caption><thead><tr><th>Fiscal year</th><th>Consumption</th><th>Fees collected</th></tr></thead><tbody>{rows}</tbody></table>
+    <p>Fees applied to only part of consumption. SSC suspended them in the final quarter of 2020–21. The evaluation notes rounding differences. The bars show consumption alone.</p></details>
+    <p><a href="{SSC_REPORT}">SSC evaluation of cloud services, Table 3 and customer discussion ↗</a></p></aside>"""
+
 def write(stage,meta,rows):
     urls=[BASE];cards=[]
     for slug,dept,code,title,intro,lesson in STORIES:
@@ -74,8 +93,8 @@ def write(stage,meta,rows):
 <header><nav><a href="../../">← Cloud Ledger</a><a href="https://coolcode.ca/">CoolCode</a></nav></header>
 <main class="story"><h1>{h(title)}</h1><p>{h(intro)}</p><p>{h(lesson)}</p>
 <a class="action" href="../../?{params}#records">Explore these records</a>
-<section class="paper"><h2>{h(meta['departments'][dept])}</h2><p>Procurement ID {h(code)} · {len(subset)} matching filings in the saved selection, checked {meta['retrieved']}.</p>
-<p>Each bar shows the contract value reported at that point, in Canadian dollars. Values can repeat. The filings do not show payments.</p>{records}</section>
+<div class="evidence-pair">{consumption() if slug=='statcan-azure' else ''}<section class="paper filings"><h2>{h(meta['departments'][dept])}</h2><p>Procurement ID {h(code)} · {len(subset)} matching filings in the saved selection, checked {meta['retrieved']}.</p>
+<p>Each bar shows the contract value reported at that point, in Canadian dollars. Values can repeat. The filings do not show payments.</p>{records}</section></div>
 <p><a href="{SOURCE}">Federal disclosure source</a> · <a href="../../#method">Coverage and matching</a> · Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>.</p>
 <h2>Follow another contract</h2>{''.join('<p><a href="../'+s+'/">'+h(t)+'</a></p>' for s,_,_,t,_,_ in STORIES if s!=slug)}</main></body></html>""")
         cards.append(f'<a href="./{path}"><strong>{h(title)}</strong><span>{h(intro)}</span></a>')

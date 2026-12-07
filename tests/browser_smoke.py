@@ -73,6 +73,10 @@ def main():
                 page.screenshot(path=str(screenshots / "mobile.png"))
                 plain=browser.new_page(java_script_enabled=False,viewport={"width":320,"height":780})
                 plain.goto(f"http://127.0.0.1:{server.server_port}/example-tool/stories/statcan-azure/")
+                assert plain.locator('#consumption .fiscal').count()==4
+                assert '$156.9M' in plain.inner_text('#consumption')
+                plain.locator('#consumption summary').click()
+                assert '$14,656,000' in plain.inner_text('#consumption')
                 assert "$114,835,584.43" in plain.inner_text("main")
                 assert plain.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 plain.close()

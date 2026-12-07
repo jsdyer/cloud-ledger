@@ -3,7 +3,7 @@
 [Open Cloud Ledger](https://coolcode.ca/cloud-ledger/)
 
 <!-- coolcode:guide -->
-Open the Statistics Canada Azure example. The first filing names Azure and explains its connection to the census. Follow the procurement ID to see two changes that a product search misses. Try Copilot to see which suppliers appear in the paperwork.
+Open the Statistics Canada Azure example. The first filing names Azure and explains its connection to the census. Follow the procurement ID to see two changes that a product search misses. Try Copilot to see which suppliers appear in the paperwork. Compare the filings with four fiscal years of SSC-wide cloud consumption. Expand the chart for exact amounts and separate brokering fees.
 <!-- /coolcode:guide -->
 
 ## What the directory covers
