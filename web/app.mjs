@@ -1,4 +1,5 @@
-import {$,el,select,link,stats,data,download,toCsv,number} from './ui.mjs?v=4';
+import {readSnapshot} from './compact.mjs';
+import {$,el,select,link,stats,download,toCsv,number} from './ui.mjs?v=4';
 import {labels,procedures,filter,totals,key,ties,groups,money,amount,fiscal,period,evidence} from './model.mjs?v=4';
 
 const uniq=vals=>[...new Set(vals)].sort();
@@ -95,17 +96,8 @@ function render(){
  $('export').disabled=!list.length;
  chart();showRows();
 }
-async function loadBook(){
- if(typeof DecompressionStream!=='undefined'){
-  try{
-   const r=await fetch('./data/edition.gz');
-   if(r.ok)return await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json();
-  }catch{/* Older browsers and hosts may decode the gzip automatically. */}
- }
- return data('./data/contracts.json');
-}
 async function start(){
- book=await loadBook();related=ties(book.rows);
+ book=await readSnapshot('./data/contracts.json');related=ties(book.rows);
  const options=(items,label)=>[['',label],...items.map(x=>[x,x])];
  select('vendor',options(uniq(book.rows.map(r=>r[1])),'All included suppliers'));
  select('tag',options(uniq(book.rows.flatMap(r=>r[12])),'Any wording'));

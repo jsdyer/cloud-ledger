@@ -62,7 +62,7 @@ def main():
                 page.screenshot(path=str(screenshots / "desktop.png"))
                 page.set_viewport_size({"width": 390, "height": 844})
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
-                page.route("**/edition.gz",lambda r:r.fulfill(status=404))
+                page.route("**/contracts.*.compact.gz",lambda r:r.fulfill(status=404))
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/?tag=Copilot#compare")
                 page.wait_for_selector("#bars a")
                 page.set_viewport_size({"width":320,"height":850})
