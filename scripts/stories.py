@@ -20,6 +20,14 @@ STORIES=[
   'In 2025–26 Q1 the library reported an original $37,941.75 and four increases. The largest resulting value was $187,639.20. Adding the full value from each filing would repeatedly count earlier amounts. Within a quarter we sort by reference, which may differ from the order of events.'),
 ]
 
+# The short answers explain the same reviewed examples as the notes below.
+ANSWERS = {
+    'statcan-azure': 'Statistics Canada reported two increases totalling $73.2 million. Only the original filing mentions Azure.',
+    'copilot-music': 'The French comment starts with “Copilot said”. The purchase was for a music delegation.',
+    'crtc-openai': 'The CRTC named Microsoft as the supplier. A later amendment cut the value by $14,292.86.',
+    'library-aws': 'Library and Archives Canada filed one contract and four increases in the same quarter.',
+}
+
 def money(n):
     if n is None:return 'Unavailable'
     return ('−' if n<0 else '')+f'${abs(n)//100:,}.{abs(n)%100:02d}'
@@ -53,8 +61,8 @@ def filing(r,largest):
     <div class="track"><i class="fill" style="width:{width:.4f}%"></i></div>
     <p class="money">Contract value at disclosure · {money(r[6])}</p>
     <p>Original value · {money(r[4])} {(' · Signed change · '+money(r[5])) if r[3]=='A' else ''}</p>
-    <details{opened}><summary>Read both languages</summary><strong>English</strong>{comments}<strong>Français</strong>{fr}</details>
-    <a href="{url}">Federal filing {h(r[7])} ↗</a> · <a href="{french}" hreflang="fr">French filing ↗</a></article>"""
+    <div class="sources"><a href="{url}">Federal filing {h(r[7])} ↗</a><a href="{french}" hreflang="fr">French filing ↗</a></div>
+    <details{opened}><summary>Read both languages</summary><strong>English</strong>{comments}<strong>Français</strong>{fr}</details></article>"""
 
 # SSC evaluation, Table 3. Keep exact published dollars and round only chart labels.
 SSC = [('2019–20',1396000,140000), ('2020–21',47721000,2176000),
@@ -88,13 +96,20 @@ def write(stage,meta,rows):
         records=''.join(filing(r,largest) for r in subset)
         (target/'index.html').write_text(f"""<!doctype html><html lang="en-CA"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{h(title)} · Cloud Ledger</title>
-<meta name="description" content="{h(intro)}"><link rel="canonical" href="{BASE+path}"><link rel="stylesheet" href="../../style.css">
+<meta name="description" content="{h(intro)}"><link rel="canonical" href="{BASE+path}"><link rel="stylesheet" href="../../style.css?v=5">
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head><body data-tool="cloud-ledger">
 <header><nav><a href="../../">← Cloud Ledger</a><a href="https://coolcode.ca/">CoolCode</a></nav></header>
-<main class="story"><h1>{h(title)}</h1><p>{h(intro)}</p><p>{h(lesson)}</p>
-<a class="action" href="../../?{params}#records">Explore these records</a>
-<div class="evidence-pair">{consumption() if slug=='statcan-azure' else ''}<section class="paper filings"><h2>{h(meta['departments'][dept])}</h2><p>Procurement ID {h(code)} · {len(subset)} matching filings in the saved selection, checked {meta['retrieved']}.</p>
-<p>Each bar shows the contract value reported at that point, in Canadian dollars. Values can repeat. The filings do not show payments.</p>{records}</section></div>
+<main class="story">
+<h1>{h(title)}</h1>
+<p class="answer">{h(ANSWERS[slug])}</p>
+<p class="small">ID {h(code)} · Checked {meta['retrieved']}</p>
+<div class="story-actions"><a class="action" href="../../?{params}#records">See filings</a>
+<a href="../../#search">Search all filings</a></div>
+<details class="lesson"><summary>How we know</summary>
+<p>{h(intro)}</p><p>{h(lesson)}</p></details>
+<div class="evidence-pair"><section class="paper filings"><h2>{h(meta['departments'][dept])}</h2>
+<p class="small">{len(subset)} {'filing' if len(subset)==1 else 'filings'} · Bars show reported contract values in CAD. Values can repeat. Payments are unknown.</p>
+{records}</section>{consumption() if slug=='statcan-azure' else ''}</div>
 <p><a href="{SOURCE}">Federal disclosure source</a> · <a href="../../#method">Coverage and matching</a> · Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>.</p>
 <h2>Follow another contract</h2>{''.join('<p><a href="../'+s+'/">'+h(t)+'</a></p>' for s,_,_,t,_,_ in STORIES if s!=slug)}</main></body></html>""")
         cards.append(f'<a href="./{path}"><strong>{h(title)}</strong><span>{h(intro)}</span></a>')

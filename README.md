@@ -6,6 +6,12 @@
 Open the Statistics Canada Azure example. The first filing names Azure and explains its connection to the census. Follow the procurement ID to see two changes that a product search misses. Try Copilot to see which suppliers appear in the paperwork. Compare the filings with four fiscal years of SSC-wide cloud consumption. Expand the chart for exact amounts and separate brokering fees.
 <!-- /coolcode:guide -->
 
+## Find a filing
+
+Start with a supplier, product, word or reference. Results update as you type. Enter or **Search** moves to the matching filings. **Filters** reveals the supplier list, wording groups, department, year, quarter, scope, instrument, bid procedure and sort order. **Compare** jumps to the chart. The CSV includes all matches, even when only the first 25 appear. New searches stay on this device. Comparison links and chart bars include the search in the URL.
+
+An individual reference opens with its details expanded. Each of the four contract stories starts with a short answer and links to the relevant filings in both languages. The original notes, linked procurement histories and charts remain available.
+
 ## What the directory covers
 
 The December 6, 2026 edition checks 1,336,144 federal source rows. From 2017–18 Q1 to 2026–27 Q2, 21,386 filings matched 31 named supplier families. Searching descriptions and comments in both languages found 2,569 wording matches, including 1,535 outside the supplier selection. The combined directory has 22,921 rows across 88 institutions. The two routes can overlap, so each input row enters only once. Spelling variants are reviewed individually. A technology supplier can sell unrelated goods, and an acronym can match unrelated text.
