@@ -32,3 +32,14 @@ test('shared IDs can cross word filters but never cross departments or placehold
 test('spreadsheet protection keeps signed numeric cents usable',()=>{
  assert.equal(toCsv([['=formula',-200,'a"b']]),'"\'=formula","-200","a""b"\r\n');
 });
+
+import {valueLabel} from '../web/model.mjs';
+test('one reference can span institutions and the bilingual search preserves partial matches',()=>{
+ const rows=['dept1','dept2'].map((dept,i)=>['2025-2026-Q4','Azure',dept,'A',500,i?-100:100,600,'C-123','AA','ABC',null,'',[],null,'','École de Montréal']);
+ assert.deepEqual(filter(rows,{query:'c-123 ecole montréal'}),rows);
+ assert.deepEqual(filter(rows,{query:'123 abc',dept:'dept2'}),[rows[1]]);
+ assert.deepEqual(rows.map(valueLabel),['Increase','Reduction']);
+ assert.equal(valueLabel(['','','','A',1,0]),'No change');
+ assert.equal(valueLabel(['','','','A',1,null]),'Change');
+ assert.equal(valueLabel(['','','','C']),'Original contract');
+});

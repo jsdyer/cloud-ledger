@@ -7,10 +7,35 @@ export const money=n=>n===null?'Unavailable':format.format(n/100);
 const format=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD'});
 export const amount=r=>r[3]==='C'?r[4]:r[3]==='A'?r[5]:null;
 const fields=[10,13,14,15,16,17];
-const texts=new WeakMap();
-function text(r){
- if(!texts.has(r))texts.set(r,normalize([r[1],r[7],r[8],r[9],...fields.map(k=>r[k])].join(' ')));
- return texts.get(r);
+// The same bilingual descriptions repeat across thousands of filings.
+// Fold each distinct string once per edition. A query word cannot cross
+// the spaces between fields, so matching can stop on the first hit.
+const searchFields=[7,8,1,9,...fields];
+const indexes=new WeakMap();
+function matcher(rows,words){
+ if(!words.length)return ()=>true;
+ let index=indexes.get(rows);
+ if(!index){index=new Map();indexes.set(rows,index);}
+ function contains(r,word){
+  for(const k of searchFields){
+   const value=r[k];
+   if(value==null||value==='')continue;
+   let key=index.get(value);
+   if(key===undefined){
+    key=typeof value==='string'&&!/[^\x00-\x7f]/.test(value)?value.toLowerCase():normalize(value);
+    index.set(value,key);
+   }
+   if(key.includes(word))return true;
+  }
+  return false;
+ }
+ return r=>words.every(w=>contains(r,w));
+}
+export function valueLabel(row){
+ if(row[3]==='C')return 'Original contract';
+ if(row[3]!=='A')return 'Reported contract value';
+ if(row[5]==null)return 'Change';
+ return row[5]>0?'Increase':row[5]<0?'Reduction':'No change';
 }
 export function key(r){
  const id=r[8]?.trim();
@@ -23,10 +48,11 @@ export function ties(rows){
 }
 export function filter(rows,{scope='',tag='',vendor='',year='',quarter='',dept='',instrument='',procedure='',query='',id='',ref='',order='new'}={}) {
  const words=normalize(query).trim().split(/\s+/).filter(Boolean);
+ const matches=matcher(rows,words);
  const result=rows.filter(r=>(scope!=='text'||r[12]?.length)&&(scope!=='named'||r[18])&&
   (!tag||r[12]?.includes(tag))&&(!vendor||r[1]===vendor)&&(!year||r[0].startsWith(year))&&
   (!quarter||r[0].endsWith(quarter))&&(!dept||r[2]===dept)&&(!instrument||r[3]===instrument)&&
-  (!procedure||r[20]===procedure)&&(!id||r[8].trim()===id)&&(!ref||r[7]===ref)&&words.every(w=>text(r).includes(w)));
+  (!procedure||r[20]===procedure)&&(!id||r[8].trim()===id)&&(!ref||r[7]===ref)&&matches(r));
  if(order==='old')result.sort((a,b)=>a[0].localeCompare(b[0]));
  if(order==='high'||order==='low')result.sort((a,b)=>{
   const x=amount(a),y=amount(b);

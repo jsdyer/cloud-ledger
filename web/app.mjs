@@ -1,6 +1,6 @@
 import {readSnapshot} from './compact.mjs';
 import {$,el,select,link,stats,download,toCsv,number} from './ui.mjs?v=4';
-import {labels,procedures,filter,totals,key,ties,groups,money,amount,fiscal,period,evidence} from './model.mjs?v=4';
+import {valueLabel,labels,procedures,filter,totals,key,ties,groups,money,amount,fiscal,period,evidence} from './model.mjs?v=answers';
 
 const uniq=vals=>[...new Set(vals)].sort();
 const controls=['scope','tag','vendor','period','quarter','dept','instrument','procedure','query','order','by','metric'];
@@ -19,26 +19,41 @@ const selection=()=>Object.entries(state()).filter(([k,v])=>v&&!['by','metric','
 function record(r){
  const article=el('article',undefined,'record');
  const instrument=labels[r[3]]||r[3];
- article.append(el('span',period(r[0])+' · '+instrument,'pill'),el('h3',r[9]||r[1]),el('p',book.departments[r[2]]));
- const label=r[3]==='C'?'Original contract':r[3]==='A'?'Signed change':'Reported contract value';
- article.append(el('p',label+' · '+money(['C','A'].includes(r[3])?amount(r):r[6]),'money'));
+ const heading=el('div',undefined,'filing-head');
+ const value=['C','A'].includes(r[3])?amount(r):r[6];
+ const moneyLine=el('p',valueLabel(r)+' · ','money');
+ moneyLine.append(el('strong',money(value)));
+ heading.append(el('h3',r[9]||r[1]),moneyLine);
+ article.append(heading,el('p',book.departments[r[2]],'department'),
+   el('p',period(r[0])+' · '+instrument,'pill'));
+ // A reference can identify several institutions. Keep their amounts
+ // together and leave the complete evidence one disclosure away.
+ const exact=r[7]&&r[7].toLowerCase()===$('query').value.trim().toLowerCase();
+ const info=el('details');info.open=!!pinned.ref;
+ info.append(el('summary','Filing details'+(r[7]?' · '+r[7]:'')));
+ const evidenceBox=exact||pinned.ref?info:article;
  const excerpt=evidence(r,book.terms,$('tag').value);
  if(excerpt){
-  const p=el('p',excerpt[0],'quote');p.append(el('mark',excerpt[1]),excerpt[2]);article.append(p);
- }else article.append(el('p',r[10]||r[15]||'No description supplied'));
+  const p=el('p',excerpt[0],'quote');p.append(el('mark',excerpt[1]),excerpt[2]);evidenceBox.append(p);
+ }else evidenceBox.append(el('p',r[10]||r[15]||'No description supplied'));
  const matches=related.get(key(r))||[];
- if(matches.length>1)article.append(link('Follow all '+number(matches.length)+' filings for this ID →',url({dept:r[2],id:r[8].trim(),order:'old'},'records')));
+ if(matches.length>1)(exact&&!pinned.ref?info:article).append(link('Follow all '+number(matches.length)+' filings for this ID →',url({dept:r[2],id:r[8].trim(),order:'old'},'records')));
  if(r[7]){
   const source=el('div',undefined,'sources');
   source.append(link('Federal filing ↗','https://search.open.canada.ca/contracts/record/'+encodeURIComponent(r[2]+','+r[7])),
    link('French filing ↗','https://rechercher.ouvert.canada.ca/contrats/record/'+encodeURIComponent(r[2]+','+r[7])),
    link('Link to this reference',url({dept:r[2],ref:r[7]},'records')));
-  article.append(source);
+  if(exact&&!pinned.ref){
+    article.append(source.lastElementChild);
+    info.append(source);
+  }else article.append(source);
  }
- const info=el('details');info.open=!!pinned.ref;
- info.append(el('summary','Filing details'+(r[7]?' · '+r[7]:'')));
- info.append(el('p','Original value '+money(r[4])+' · Amendment '+money(r[5])+' · Contract value at disclosure '+money(r[6])),
-   el('p','Procurement ID '+(r[8]||'unavailable')+' · Contract date '+(r[11]||'unavailable')),
+ const amounts=el('dl',undefined,'amounts');
+ for(const [name,cents] of [['Original value',r[4]],['Signed amendment',r[5]],['Contract value at disclosure',r[6]]]){
+   amounts.append(el('dt',name),el('dd',money(cents)));
+ }
+ info.firstElementChild.after(amounts);
+ info.append(el('p','Procurement ID '+(r[8]||'unavailable')+' · Contract date '+(r[11]||'unavailable')),
    el('p',(r[18]?'Selected supplier family · '+r[1]:'Included by wording only')+' · '+(r[12].join(', ')||'No matching product or cloud wording')));
  for(const [k,title] of [[10,'Description'],[13,'Comments'],[14,'Additional comments'],[15,'Description en français'],[16,'Commentaires'],[17,'Commentaires supplémentaires']]){
   if(!r[k])continue;
@@ -99,11 +114,15 @@ function render(){
  const filters=activeFilters();
  $('applied').textContent=filters.length?' · '+filters.length:'';
  $('count').textContent=list.length===0?'No matching filings':number(list.length)+(list.length===1?' filing':' filings');
- $('active').textContent=[options.query.trim(),...filters.map(id=>$(id).selectedOptions[0].textContent)].filter(Boolean).join(' · ');
+ const duplicate=options.query.trim()||options.ref;
+ const sameRef=duplicate&&list.length>1&&list.every(r=>r[7]?.toLowerCase()===duplicate.toLowerCase());
+ const institutions=sameRef?new Set(list.map(r=>r[2])).size:0;
+ $('active').textContent=options.ref&&list.length===1&&!options.query&&filters.every(k=>k==='dept')?'':institutions>1 ? 'Same reference, '+institutions+' institutions' :
+  [options.query.trim(),...filters.map(id=>$(id).selectedOptions[0].textContent)].filter(Boolean).join(' · ');
  $('context').textContent=list.length
   ? (t.missing?number(t.missing)+' missing amounts excluded. ':'')+
     (options.id?'A shared ID can cover more than one contract. Check the dates and suppliers. ':'')+
-    'Filed values in CAD. Payments are unknown.'
+    'Filed in CAD. Payments unknown.'
   : 'Try a shorter name or remove a filter. Only selected suppliers and wording are covered. ';
  if(!list.length)$('context').append(link('Clear all filters','./'));
  $('share').href=url(options);
@@ -133,7 +152,7 @@ async function start(){
  if(pinned.id||pinned.ref)$('dept').disabled=true;
  $('longer').onclick=()=>{expanded=!expanded;chart();};
  $('more').onclick=()=>{limit+=50;showRows();};
- $('refine').open=activeFilters().length>0;
+ $('refine').open=activeFilters().length>0&&!pinned.ref&&!pinned.id;
  $('search').addEventListener('submit',event=>{
   event.preventDefault();
   $('records').focus({preventScroll:true});
@@ -150,5 +169,6 @@ async function start(){
 start().catch(()=>{
  $('controls').disabled=true;
  $('records').hidden=$('compare').hidden=$('examples').hidden=$('stories').firstElementChild.hidden=true;
+ $('coverage-info').open=true;
  $('edition').textContent='Search is unavailable. Open one of the saved contract histories or try the federal source below.';
 });

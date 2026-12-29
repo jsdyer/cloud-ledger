@@ -10,7 +10,7 @@ Open the Statistics Canada Azure example. The first filing names Azure and expla
 
 Start with a supplier, product, word or reference. Results update as you type. Enter or **Search** moves to the matching filings. **Filters** reveals the supplier list, wording groups, department, year, quarter, scope, instrument, bid procedure and sort order. **Compare** jumps to the chart. The CSV includes all matches, even when only the first 25 appear. New searches stay on this device. Comparison links and chart bars include the search in the URL.
 
-An individual reference opens with its details expanded. Each of the four contract stories starts with a short answer and links to the relevant filings in both languages. The original notes, linked procurement histories and charts remain available.
+References can repeat across institutions. Search results identify the institution, the supplier and the signed change or original value. When several institutions share the exact reference, the count appears above the results. Open **Coverage & dates** for the publication window and **Filing details** for the original value, amendment, total at disclosure and bilingual text. An individual reference opens with its details expanded. Each of the four contract stories starts with a short answer and links to the relevant filings in both languages. The original notes, linked procurement histories and charts remain available.
 
 ## What the directory covers
 

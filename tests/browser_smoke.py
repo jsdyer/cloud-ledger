@@ -97,6 +97,15 @@ def main():
                 page.wait_for_selector('#rows article')
                 assert page.locator('#query').bounding_box()['y'] < 300
                 assert page.locator('#rows .money').first.bounding_box()['y'] < 760
+                page.fill('#query','C-2025-2026-Q4-00081')
+                assert '3 institutions' in page.inner_text('#active')
+                assert 'Increase · $800.15' in page.locator('#rows .money').first.inner_text()
+                assert page.locator('#rows .money').first.bounding_box()['y'] < 600
+                assert page.locator('#rows .record .department').all_inner_texts()[0]=='Canadian Nuclear Safety Commission'
+                page.locator('#rows a[href*="ref="]').first.click()
+                page.wait_for_selector('#rows .amounts')
+                assert '$800.15' in page.locator('#rows .amounts').first.inner_text()
+                assert page.locator('#rows .amounts').first.bounding_box()['y'] < 500
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/?dept=statcan&ref=C-2025-2026-Q4-00081#records")
                 page.wait_for_selector('#rows article')
                 assert page.locator('#rows details').first.evaluate('e=>e.open')

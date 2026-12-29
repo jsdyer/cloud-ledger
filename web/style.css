@@ -109,3 +109,26 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
  .result-links{font-size:.85rem;gap:.3rem .6rem}
  #search-privacy,.hero #edition{font-size:.81rem}
 }
+.search-notes{display:flex;align-items:baseline;justify-content:space-between;gap:.25rem .8rem;flex-wrap:wrap;max-width:48rem}
+#coverage-info{font-size:.85rem;color:#cee3f1}
+#coverage-info summary{padding:.2rem 0}
+#coverage-info[open]{flex-basis:100%}
+#records .head{gap:.4rem .8rem;font-size:.9rem}
+#records #count{margin-right:auto;font:700 1.14rem/1.3 system-ui,sans-serif}
+#export{padding:.4rem .6rem}
+.filing-head{display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:baseline;justify-content:space-between}
+.filing-head h3{margin:0;font:700 1.12rem/1.3 system-ui,sans-serif}
+.filing-head .money{margin:0;color:#0b6156}
+.filing-head strong{font-size:1.25rem;font-weight:750}
+.record .department{margin:.25rem 0 .1rem;line-height:1.35}
+.record .pill{display:block;margin:0 0 .5rem}
+.amounts{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem .75rem;max-width:31rem;padding:.7rem .85rem;background:#eef6fa}
+.amounts dd{margin:0;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+@media(max-width:540px){
+ .search-notes{font-size:.8rem;line-height:1.25}
+ #records{padding:.75rem}
+ #records .head{gap:.3rem .5rem;font-size:.83rem}
+ #records #count{font-size:1rem}
+ #export{font-size:.83rem;padding:.35rem .45rem}
+ .amounts{font-size:.9rem}
+}

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cloud Ledger · Canadian federal cloud and IT contracts</title><meta name="description" content="{{DESCRIPTION}}">
-<link rel="stylesheet" href="./style.css?v=5"><script type="module" src="./app.mjs?v=5"></script>
+<link rel="stylesheet" href="./style.css?v=answers"><script type="module" src="./app.mjs?v=answers"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script><link rel="canonical" href="https://coolcode.ca/cloud-ledger/">
 </head><body data-tool="{{TOOL_ID}}">
 <a class="skip" href="#main">Skip to records</a>
@@ -12,7 +12,7 @@
 <form id="search" role="search">
 <fieldset id="controls" disabled><legend>Choose the records to include</legend>
 <label for="query">Supplier, product, keyword or ID</label>
-<div class="lookup"><input id="query" type="search" aria-describedby="search-privacy" enterkeyhint="search" autocomplete="off" placeholder="Try Azure or Microsoft"><button type="submit">Search</button></div>
+<div class="lookup"><input id="query" type="search" aria-describedby="search-privacy" enterkeyhint="search" autocomplete="off" placeholder="Try Microsoft or a reference"><button type="submit">Search</button></div>
 <div class="actions">
 <details id="refine"><summary>Filters<span id="applied"></span></summary>
 <div class="filters">
@@ -29,18 +29,21 @@
 <a id="clear" href="./">Clear all filters</a></div>
 </fieldset>
 </form>
-<small id="search-privacy">Search stays here. Comparison links include it.</small>
-<div id="edition" role="status">{{EDITION}}</div>
+<div class="search-notes">
+<details id="coverage-info"><summary>Coverage &amp; dates</summary><div id="edition" role="status">{{EDITION}}</div></details>
+<small id="search-privacy">Comparison links include your search.</small>
+</div>
 </div></header>
 <main id="main">
 <noscript><style>#search,#records,#compare,#search-privacy,#examples,#stories>h2:first-child{display:none}.ledger{display:block}</style>Open an example to read the filings. Turn on JavaScript for the full search.</noscript>
 <div class="ledger">
 <section id="records" class="paper" tabindex="-1" aria-labelledby="count">
-<div class="head"><h2 id="count" role="status">Loading filings…</h2><a href="#compare">Compare ↓</a></div>
+<div class="head"><h2 id="count" role="status">Loading filings…</h2><a href="#compare">Compare ↓</a>
+<button id="export" aria-label="Export matching CSV" disabled>Export CSV</button></div>
 <div id="pin"></div><p id="active"></p>
 <p class="small" id="context"></p>
-<div class="result-links"><a href="#search">Edit search ↑</a><button id="export" aria-label="Export matching CSV" disabled>Export CSV</button></div>
-<div id="rows"></div><button id="more" hidden>Show more</button>
+
+<div id="rows"></div><div class="result-links"><button id="more" hidden>Show more</button><a href="#search">Edit search ↑</a></div>
 </section>
 <section id="stories"><h2>Try a comparison</h2>
 <div id="examples" class="examples"><a href="?tag=Copilot#compare">Copilot</a><a href="?tag=Azure#compare">Azure</a><a href="?tag=Amazon+Web+Services#compare">AWS</a><details><summary>More</summary><div class="examples"><a href="?tag=Google+Cloud#compare">Google Cloud</a><a href="?vendor=ThinkOn#compare">ThinkOn</a><a href="?vendor=Microsoft#compare">Microsoft</a><a href="?instrument=A&amp;order=low#records">Largest reductions</a></div><p class="small">Examples open a new comparison.</p></details></div>

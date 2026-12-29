@@ -57,10 +57,13 @@ def filing(r,largest):
     comments=''.join('<p>'+h(x)+'</p>' for x in (r[10],r[13],r[14]) if x)
     fr=''.join('<p lang="fr">'+h(x)+'</p>' for x in r[15:18] if x)
     opened=' open' if r[7]=='C-2026-2027-Q2-00474' else ''
+    change='Increase' if (r[5] or 0)>0 else 'Reduction' if (r[5] or 0)<0 else 'Change'
+    detail=f'<p class="money">{change} · {money(r[5])}</p>' if r[3]=='A' else ''
     return f"""<article class="record"><strong>{period(r[0])} · {h(kind)}</strong><h3>{h(r[9])}</h3>
+    {detail}
     <div class="track"><i class="fill" style="width:{width:.4f}%"></i></div>
     <p class="money">Contract value at disclosure · {money(r[6])}</p>
-    <p>Original value · {money(r[4])} {(' · Signed change · '+money(r[5])) if r[3]=='A' else ''}</p>
+    <p class="small">Original value · {money(r[4])}</p>
     <div class="sources"><a href="{url}">Federal filing {h(r[7])} ↗</a><a href="{french}" hreflang="fr">French filing ↗</a></div>
     <details{opened}><summary>Read both languages</summary><strong>English</strong>{comments}<strong>Français</strong>{fr}</details></article>"""
 
@@ -96,7 +99,7 @@ def write(stage,meta,rows):
         records=''.join(filing(r,largest) for r in subset)
         (target/'index.html').write_text(f"""<!doctype html><html lang="en-CA"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{h(title)} · Cloud Ledger</title>
-<meta name="description" content="{h(intro)}"><link rel="canonical" href="{BASE+path}"><link rel="stylesheet" href="../../style.css?v=5">
+<meta name="description" content="{h(intro)}"><link rel="canonical" href="{BASE+path}"><link rel="stylesheet" href="../../style.css?v=answers">
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head><body data-tool="cloud-ledger">
 <header><nav><a href="../../">← Cloud Ledger</a><a href="https://coolcode.ca/">CoolCode</a></nav></header>
 <main class="story">
